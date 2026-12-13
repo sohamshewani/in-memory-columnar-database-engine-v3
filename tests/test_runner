@@ -1,0 +1,16 @@
+#!/bin/bash
+
+# Test Runner for In-Memory Columnar Database Engine
+# This script runs unit and integration tests for the engine
+
+# Compile the engine
+make
+
+# Run unit tests
+make test
+
+# Run integration tests
+make integration-test
+
+# Clean up
+make clean

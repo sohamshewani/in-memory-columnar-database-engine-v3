@@ -1,0 +1,32 @@
+# src/main.c
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "include/columnar.h"
+#include "include/types.h"
+#include "include/errors.h"
+#include "include/vectorized_scan.h"
+#include "include/compression.h"
+
+int main(int argc, char *argv[]) {
+    if (argc != 2) {
+        fprintf(stderr, "Usage: %s <database-file>", argv[0]);
+        return EXIT_FAILURE;
+    }
+
+    ColumnarDB *db = NULL;
+    int ret = columnar_db_open(argv[1], &db);
+    if (ret != 0) {
+        fprintf(stderr, "Error opening database: %s\n", errors_message(db->error));
+        columnar_db_close(&db);
+        return ret;
+    }
+
+    // Perform operations on the database
+    // ...
+
+    columnar_db_close(&db);
+
+    return EXIT_SUCCESS;
+}
